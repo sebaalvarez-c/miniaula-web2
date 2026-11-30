@@ -20,6 +20,7 @@ export const LoginPage: React.FC = () => {
     formState: { errors, isSubmitting },
   } = useForm<LoginForm>();
 
+  // Envía las credenciales al contexto y deja que la API valide el acceso.
   const onSubmit = async (data: LoginForm) => {
     setError('');
     try {
@@ -61,7 +62,7 @@ export const LoginPage: React.FC = () => {
 
   return (
     <div className="min-h-screen flex" style={{ background: 'var(--bg-page)' }}>
-      {/* Left panel */}
+      {/* Panel izquierdo de presentación. */}
       <div
         className="hidden lg:flex lg:w-1/2 flex-col justify-between p-14 relative overflow-hidden"
         style={{ backgroundColor: '#0f0d0a' }}
@@ -134,10 +135,10 @@ export const LoginPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Right panel */}
-      <div className="flex-1 flex items-center justify-center p-6" style={{ background: 'var(--bg-page)' }}>
+      {/* Panel derecho con el formulario, siempre en la paleta clara. */}
+      <div className="auth-form-panel flex-1 flex items-center justify-center p-6" style={{ background: 'var(--bg-page)' }}>
         <div className="w-full max-w-sm" style={{ animation: 'loginEnter 0.9s cubic-bezier(0.16,1,0.3,1) forwards' }}>
-          {/* Mobile logo */}
+          {/* Marca MiniAula para pantallas pequeñas. */}
           <div className="flex justify-center mb-10 lg:hidden">
             <div className="w-10 h-10 rounded-xl bg-black flex items-center justify-center">
               <span className="text-white font-bold">M</span>
