@@ -5,6 +5,7 @@ import { LoginDto } from './dto/login.dto';
 import { RegisterDto } from './dto/register.dto';
 
 @ApiTags('auth')
+// Define las rutas HTTP de autenticación y delega la lógica en AuthService.
 @Controller('auth')
 export class AuthController {
   constructor(private authService: AuthService) {}

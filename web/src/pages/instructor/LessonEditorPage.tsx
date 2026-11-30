@@ -49,6 +49,7 @@ export function LessonEditorPage() {
     }).catch(() => setError('Error al cargar')).finally(() => setLoading(false));
   }, [id]);
 
+  // Guarda los cambios de la lección a través del servicio de API.
   const onSave = async (formData: LessonFormData) => {
     if (!id) return;
     setSaving(true); setError('');

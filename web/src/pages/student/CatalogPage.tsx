@@ -31,6 +31,7 @@ export function CatalogPage() {
   const [page, setPage] = useState(1);
   const limit = 9;
 
+  // Cada filtro o cambio de página vuelve a consultar el catálogo en la API.
   useEffect(() => {
     setLoading(true); setError('');
     getCatalogo({ q, categoria, page, limit })

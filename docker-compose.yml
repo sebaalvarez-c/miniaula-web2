@@ -1,3 +1,4 @@
+# Los tres servicios comparten la red de Docker: PostgreSQL, API y web.
 services:
   postgres:
     image: postgres:15-alpine

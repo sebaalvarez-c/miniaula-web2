@@ -4,6 +4,7 @@ import { ROLES_KEY } from '../../common/decorators/roles.decorator';
 import { ApiException } from '../../common/exceptions/api.exception';
 
 @Injectable()
+// Compara el rol del usuario autenticado con los roles requeridos por la ruta.
 export class RolesGuard implements CanActivate {
   constructor(private reflector: Reflector) {}
 

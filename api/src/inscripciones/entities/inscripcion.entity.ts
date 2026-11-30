@@ -3,6 +3,7 @@ import { Curso } from '../../cursos/entities/curso.entity';
 
 @Entity('inscripciones')
 @Unique(['estudianteId', 'cursoId'])
+// La matrícula vincula un estudiante con un curso y su fecha de inscripción.
 export class Inscripcion {
   @PrimaryGeneratedColumn('uuid')
   id: string;

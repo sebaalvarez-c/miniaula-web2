@@ -34,6 +34,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-page">
       {showNavbar && <Navbar />}
+        {/* Agrupa las rutas públicas, de estudiante y de instructor. */}
       <Routes>
         {/* Public */}
         <Route path="/" element={<HomeRedirect />} />

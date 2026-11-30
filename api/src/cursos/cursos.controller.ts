@@ -11,6 +11,7 @@ import { AuthUser } from '../common/types/auth-user.type';
 
 @ApiTags('cursos')
 @Controller()
+// El controller recibe la solicitud y CursosService aplica las reglas del dominio.
 export class CursosController {
   constructor(private cursosService: CursosService) {}
 

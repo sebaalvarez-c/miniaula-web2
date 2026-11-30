@@ -13,6 +13,7 @@ async function bootstrap() {
   app.use(helmet());
   app.use(morgan('dev'));
   app.enableCors({ origin: process.env.CORS_ORIGIN || process.env.FRONTEND_URL || 'http://localhost' });
+  // Agrupa los endpoints bajo /api y configura validación y errores comunes.
   app.setGlobalPrefix('api');
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
   app.useGlobalFilters(new HttpExceptionFilter());

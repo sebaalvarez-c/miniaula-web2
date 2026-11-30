@@ -15,6 +15,7 @@ class InscribirDto {
 
 @ApiTags('inscripciones')
 @Controller()
+// La identidad del estudiante se toma del JWT validado por el guard.
 export class InscripcionesController {
   constructor(private inscripcionesService: InscripcionesService) {}
 

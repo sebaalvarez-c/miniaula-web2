@@ -14,6 +14,7 @@ export class AuthService {
     private jwtService: JwtService,
   ) {}
 
+  // Valida duplicados, guarda la contraseña como hash y devuelve una sesión.
   async register(dto: RegisterDto) {
     const existing = await this.usersService.findByEmail(dto.email);
     if (existing) throw new ApiException(409, 'EMAIL_TAKEN', 'Email already registered');
@@ -29,6 +30,7 @@ export class AuthService {
     return { token, user: this.usersService.toPublic(user) };
   }
 
+  // Compara la contraseña con el hash almacenado antes de emitir el JWT.
   async login(dto: LoginDto) {
     const user = await this.usersService.findByEmail(dto.email);
     if (!user) throw new ApiException(401, 'INVALID_CREDENTIALS', 'Invalid email or password');

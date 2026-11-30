@@ -12,6 +12,7 @@ import { AuthUser } from '../common/types/auth-user.type';
 
 @ApiTags('lecciones')
 @Controller()
+// El guard aplica autenticación y rol antes de delegar cada operación.
 export class LeccionesController {
   constructor(private leccionesService: LeccionesService) {}
 

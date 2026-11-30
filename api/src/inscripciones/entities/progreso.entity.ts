@@ -3,6 +3,7 @@ import { Inscripcion } from './inscripcion.entity';
 
 @Entity('progreso')
 @Unique(['inscripcionId', 'leccionId'])
+// Cada fila guarda el avance de una matrícula en una lección concreta.
 export class Progreso {
   @PrimaryGeneratedColumn('uuid')
   id: string;

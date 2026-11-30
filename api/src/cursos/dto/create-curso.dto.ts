@@ -1,5 +1,6 @@
 import { IsOptional, IsString } from 'class-validator';
 
+// Limita los datos que el instructor puede enviar al crear un curso.
 export class CreateCursoDto {
   @IsString()
   titulo: string;

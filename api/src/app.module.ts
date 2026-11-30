@@ -31,6 +31,7 @@ import { Progreso } from './inscripciones/entities/progreso.entity';
         password: config.get('DB_PASSWORD', 'postgres123'),
         database: config.get('DB_NAME', 'miniaula'),
         entities: [User, Curso, Leccion, Pregunta, Inscripcion, Progreso],
+        // En producción se recomienda aplicar migraciones en vez de sincronizar el esquema automáticamente.
         synchronize: config.get<string>('DB_SYNCHRONIZE') === 'true' || config.get('NODE_ENV') !== 'production',
       }),
       inject: [ConfigService],

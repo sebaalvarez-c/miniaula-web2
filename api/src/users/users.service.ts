@@ -22,6 +22,7 @@ export class UsersService {
     return this.repo.save(user);
   }
 
+  // Comprueba que el correo siga disponible antes de guardar cambios del perfil.
   async update(id: string, dto: UpdateUserDto) {
     const user = await this.findById(id);
     if (!user) throw new ApiException(404, 'NOT_FOUND', 'User not found');

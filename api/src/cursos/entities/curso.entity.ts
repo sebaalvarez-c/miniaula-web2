@@ -3,6 +3,7 @@ import { User } from '../../users/entities/user.entity';
 import { Leccion } from '../../lecciones/entities/leccion.entity';
 
 @Entity('cursos')
+// TypeORM relaciona el curso con su instructor, lecciones y matrículas.
 export class Curso {
   @PrimaryGeneratedColumn('uuid')
   id: string;
