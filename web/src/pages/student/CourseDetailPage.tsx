@@ -4,16 +4,11 @@ import { getCursoDetalle, inscribir } from '../../services/cursos.service.js';
 import { getMisInscripciones } from '../../services/inscripciones.service.js';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { ErrorMessage } from '../../components/ErrorMessage';
+import { BackButton } from '../../components/BackButton';
+import { COURSE_CATEGORY_CONFIG, DEFAULT_COURSE_CATEGORY_CONFIG } from '../../lib/course-category-config';
 import { useAuth } from '../../hooks/useAuth.js';
 import { getApiError } from '../../lib/api-error';
 import type { Curso, InscripcionItem } from '../../types';
-
-const CAT_GRADIENT = {
-  'Programación': 'from-violet-500 via-purple-500 to-indigo-600',
-  'Diseño': 'from-pink-500 via-rose-500 to-orange-500',
-  'Idiomas': 'from-cyan-500 via-teal-500 to-emerald-500',
-};
-const CAT_ICON = { 'Programación': '💻', 'Diseño': '🎨', 'Idiomas': '🌍' };
 
 export function CourseDetailPage() {
   const { id = '' } = useParams<{ id: string }>();
@@ -35,6 +30,7 @@ export function CourseDetailPage() {
     }
   }, [id, user]);
 
+  // Crea la matrícula y navega al curso solo cuando la API la confirma.
   const handleEnroll = async () => {
     if (!user) return navigate('/login');
     setEnrolling(true); setEnrollError('');
@@ -52,18 +48,20 @@ export function CourseDetailPage() {
   if (error) return <div className="max-w-2xl mx-auto px-4 py-8"><ErrorMessage message={error} /></div>;
   if (!curso) return null;
 
-  const gradient = CAT_GRADIENT[curso.categoria as keyof typeof CAT_GRADIENT] ?? 'from-brand-500 via-brand-600 to-purple-600';
-  const icon = CAT_ICON[curso.categoria as keyof typeof CAT_ICON] ?? '📚';
+  const categoryConfig = COURSE_CATEGORY_CONFIG[curso.categoria as keyof typeof COURSE_CATEGORY_CONFIG] ?? DEFAULT_COURSE_CATEGORY_CONFIG;
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 animate-fade-in">
+      <div className="mb-5">
+        <BackButton label="Volver al catálogo" onClick={() => navigate('/catalogo')} />
+      </div>
       {/* Hero card */}
       <div className="rounded-2xl overflow-hidden border border-theme mb-6" style={{ boxShadow: '0 4px 24px rgba(0,0,0,0.08)' }}>
-        <div className={`bg-gradient-to-br ${gradient} px-8 py-10 relative overflow-hidden`}>
+        <div className={`bg-gradient-to-br ${categoryConfig.gradient} px-8 py-10 relative overflow-hidden`}>
           <div className="absolute inset-0 opacity-10"
                style={{ backgroundImage: 'radial-gradient(white 1px, transparent 1px)', backgroundSize: '20px 20px' }} />
           <div className="relative">
-            <span className="text-6xl mb-4 block">{icon}</span>
+            <span className="text-6xl mb-4 block">{categoryConfig.icon}</span>
             <h1 className="text-3xl font-extrabold text-white leading-tight">{curso.titulo}</h1>
             <p className="text-white/70 mt-2 text-sm">
               Por {curso.instructor?.nombre} · {curso.nivel} · {curso.categoria}

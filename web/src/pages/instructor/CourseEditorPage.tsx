@@ -5,6 +5,7 @@ import { getMisCursos, updateCurso, updateEstado } from '../../services/cursos.s
 import { createLeccion, deleteLeccion, reordenarLecciones } from '../../services/lecciones.service.js';
 import { LoadingSpinner } from '../../components/LoadingSpinner';
 import { ErrorMessage } from '../../components/ErrorMessage';
+import { BackButton } from '../../components/BackButton';
 import { inputCls } from '../../lib/styles';
 import { getApiError } from '../../lib/api-error';
 import type { Curso } from '../../types';
@@ -48,6 +49,7 @@ export function CourseEditorPage() {
 
   useEffect(() => { load(); }, [id]);
 
+  // Envía los cambios del formulario y refleja el resultado del servidor.
   const onSave = async (data: CourseFormData) => {
     if (!id) return;
     setSaving(true); setError('');
@@ -120,7 +122,7 @@ export function CourseEditorPage() {
     <div className="max-w-4xl mx-auto px-4 py-6">
       <div className="flex items-center justify-between mb-6 flex-wrap gap-3">
         <div className="flex items-center gap-3">
-          <button onClick={() => navigate('/instructor/cursos')} className="text-muted hover:text-primary transition-colors">←</button>
+          <BackButton label="Volver a mis cursos" onClick={() => navigate('/instructor/cursos')} />
           <h1 className="text-xl font-bold text-primary">{curso.titulo === 'Nuevo curso' ? 'Nuevo curso' : curso.titulo}</h1>
           <span className={ESTADO_BADGE}>{curso.estado}</span>
         </div>

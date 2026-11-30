@@ -3,6 +3,7 @@ import { Link, useParams, useNavigate } from 'react-router-dom';
 import { getLeccion, completarLeccion } from '../../services/lecciones.service';
 import { getProgresoCurso } from '../../services/cursos.service';
 import { getApiError } from '../../lib/api-error';
+import { BackButton } from '../../components/BackButton';
 import type { Leccion, ProgresoData, ProgresoLeccionItem } from '../../types';
 
 export const LessonPage: React.FC = () => {
@@ -93,7 +94,7 @@ export const LessonPage: React.FC = () => {
       {progreso && (
         <aside className="w-full lg:w-56 shrink-0">
           <div className="bg-card rounded-xl border border-theme p-4 sticky top-6">
-            <Link to={`/cursos/${cursoId}`} className="text-xs text-muted hover:text-primary transition-colors">← Volver al curso</Link>
+            <BackButton label="Volver al curso" onClick={() => navigate(`/cursos/${cursoId}`)} />
             <div className="mt-3 mb-1">
               <div className="flex justify-between text-xs text-muted mb-1">
                 <span>Progreso</span>
