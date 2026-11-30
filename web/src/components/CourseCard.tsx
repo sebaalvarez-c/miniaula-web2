@@ -1,29 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Curso } from '../types';
-
-const CATEGORY_CONFIG = {
-  'Programación': {
-    gradient: 'from-blue-700 via-blue-800 to-indigo-900',
-    badge: 'bg-blue-100/80 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300',
-    icon: '💻',
-  },
-  'Diseño': {
-    gradient: 'from-rose-400 via-rose-500 to-orange-500',
-    badge: 'bg-rose-100/80 text-rose-800 dark:bg-rose-900/40 dark:text-rose-300',
-    icon: '✦',
-  },
-  'Idiomas': {
-    gradient: 'from-emerald-500 via-teal-500 to-teal-700',
-    badge: 'bg-emerald-100/80 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300',
-    icon: '◎',
-  },
-};
-
-const DEFAULT_CONFIG = {
-  gradient: 'from-brand-500 via-brand-600 to-brand-700',
-  badge: 'bg-brand-100 text-brand-800 dark:bg-brand-900/40 dark:text-brand-300',
-  icon: '◈',
-};
+import { COURSE_CATEGORY_CONFIG, DEFAULT_COURSE_CATEGORY_CONFIG } from '../lib/course-category-config';
 
 const LEVEL_CONFIG = {
   'Básico':     'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300',
@@ -32,7 +9,7 @@ const LEVEL_CONFIG = {
 };
 
 export function CourseCard({ curso }: { curso: Curso & { nivel?: string } }) {
-  const config = CATEGORY_CONFIG[curso.categoria as keyof typeof CATEGORY_CONFIG] ?? DEFAULT_CONFIG;
+  const config = COURSE_CATEGORY_CONFIG[curso.categoria as keyof typeof COURSE_CATEGORY_CONFIG] ?? DEFAULT_COURSE_CATEGORY_CONFIG;
   const levelStyle = LEVEL_CONFIG[curso.nivel as keyof typeof LEVEL_CONFIG] ?? 'bg-stone-100 text-stone-600 dark:bg-white/10 dark:text-stone-300';
 
   return (
@@ -64,6 +41,7 @@ export function CourseCard({ curso }: { curso: Curso & { nivel?: string } }) {
           </span>
         )}
 
+{/* Abre la ficha del curso antes de iniciar la matrícula. */}
         <Link
           to={`/cursos/${curso.id}`}
           className="mt-auto block text-center gradient-brand text-white text-sm py-2.5 rounded-xl font-medium hover:opacity-90 hover:shadow-glow transition-all duration-200"

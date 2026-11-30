@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getPreguntas, submitIntento } from '../../services/lecciones.service';
 import { getProgresoCurso } from '../../services/cursos.service';
 import { getApiError } from '../../lib/api-error';
+import { BackButton } from '../../components/BackButton';
 import type { Pregunta, ProgresoData, ResultadoIntento } from '../../types';
 
 export const QuizPage: React.FC = () => {
@@ -15,6 +16,8 @@ export const QuizPage: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [continuing, setContinuing] = useState(false);
   const [error, setError] = useState('');
+  const resultadoRef = useRef<HTMLDivElement>(null);
+  const formularioRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
     if (!leccionId) return;
@@ -24,11 +27,18 @@ export const QuizPage: React.FC = () => {
       .finally(() => setLoading(false));
   }, [leccionId]);
 
+  useEffect(() => {
+    if (!resultado) return;
+    resultadoRef.current?.focus({ preventScroll: true });
+    resultadoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [resultado]);
+
   const handleSelect = (preguntaId: string, opcionIndex: number) => {
     if (resultado) return;
     setSeleccionadas((prev) => ({ ...prev, [preguntaId]: opcionIndex }));
   };
 
+  // Envía las respuestas; la API calcula la nota y registra el intento.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!leccionId) return;
@@ -59,6 +69,16 @@ export const QuizPage: React.FC = () => {
     } finally { setContinuing(false); }
   };
 
+  // El reintento reinicia las respuestas y devuelve la vista a la primera pregunta.
+  const handleRetry = () => {
+    setError('');
+    setResultado(null);
+    setSeleccionadas({});
+    requestAnimationFrame(() => {
+      formularioRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  };
+
   if (loading) {
     return (
       <div className="flex items-center justify-center py-24">
@@ -69,9 +89,9 @@ export const QuizPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 animate-fade-in">
-      <button onClick={() => navigate(-1)} className="flex items-center gap-1.5 text-sm text-muted hover:text-primary mb-6 transition-colors">
-        ← Volver
-      </button>
+      <div className="mb-6">
+        <BackButton label="Volver al curso" onClick={() => navigate(`/cursos/${cursoId}`)} />
+      </div>
 
       <div className="bg-card rounded-2xl border border-theme overflow-hidden" style={{ boxShadow: '0 4px 24px rgba(0,0,0,0.06)' }}>
         <div className="bg-[#1c1a16] px-8 py-6 relative overflow-hidden">
@@ -91,7 +111,12 @@ export const QuizPage: React.FC = () => {
           )}
 
           {resultado && (
-            <div className={`mb-6 p-5 rounded-xl border-2 ${
+            <div
+              ref={resultadoRef}
+              tabIndex={-1}
+              role="status"
+              aria-live="polite"
+              className={`mb-6 scroll-mt-24 p-5 rounded-xl border-2 focus:outline-none ${
               resultado.aprobado
                 ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-300 dark:border-emerald-700'
                 : 'bg-amber-50 dark:bg-amber-900/20 border-amber-300 dark:border-amber-700'
@@ -118,13 +143,23 @@ export const QuizPage: React.FC = () => {
                   {continuing ? 'Cargando...' : 'Continuar →'}
                 </button>
               )}
+              {!resultado.aprobado && resultado.intentosRestantes > 0 && (
+                <button
+                  type="button"
+                  onClick={handleRetry}
+                  className="mt-4 inline-flex items-center gap-2 rounded-xl border border-theme bg-card px-4 py-2 font-semibold text-primary transition-colors hover:border-brand-400 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                >
+                  <span aria-hidden="true">↻</span>
+                  Reintentar cuestionario
+                </button>
+              )}
             </div>
           )}
 
           {preguntas.length === 0 ? (
             <p className="text-muted text-center py-8">Esta lección no tiene preguntas aún.</p>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form ref={formularioRef} onSubmit={handleSubmit} className="scroll-mt-24 space-y-6">
               {preguntas.map((pregunta, idx) => (
                 <div key={pregunta.id} className="bg-page rounded-xl border border-theme p-5">
                   <p className="font-semibold text-primary mb-4">
@@ -158,16 +193,10 @@ export const QuizPage: React.FC = () => {
                 </div>
               ))}
 
-              {!resultado ? (
+              {!resultado && (
                 <button type="submit" disabled={submitting}
                   className="w-full gradient-brand text-white font-semibold py-3 rounded-xl hover:opacity-90 hover:shadow-glow transition-all disabled:opacity-50">
                   {submitting ? 'Evaluando...' : 'Enviar respuestas'}
-                </button>
-              ) : (
-                <button type="button" disabled={resultado.intentosRestantes <= 0}
-                  onClick={() => { setResultado(null); setSeleccionadas({}); }}
-                  className="w-full bg-surface border-2 border-theme text-primary font-semibold py-3 rounded-xl hover:border-brand-400 disabled:opacity-40 disabled:cursor-not-allowed transition-all">
-                  {resultado.intentosRestantes > 0 ? 'Reintentar cuestionario' : 'Intentos agotados'}
                 </button>
               )}
             </form>

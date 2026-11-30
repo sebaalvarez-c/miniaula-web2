@@ -18,6 +18,7 @@ export class InscripcionesService {
     @InjectRepository(User) private userRepo: Repository<User>,
   ) {}
 
+  // Solo permite cursos publicados y evita duplicar matrículas del estudiante.
   async inscribir(cursoId: string, estudianteId: string) {
     const curso = await this.cursoRepo.findOne({ where: { id: cursoId, estado: 'publicado' } });
     if (!curso) throw new ApiException(404, 'NOT_FOUND', 'Published course not found');
@@ -29,6 +30,7 @@ export class InscripcionesService {
     return this.inscripcionRepo.save(inscripcion);
   }
 
+  // Limita la consulta al estudiante autenticado y adjunta su avance.
   async getMisInscripciones(estudianteId: string) {
     const inscripciones = await this.inscripcionRepo.find({
       where: { estudianteId },
@@ -64,6 +66,7 @@ export class InscripcionesService {
     return result;
   }
 
+  // Comprueba la matrícula antes de devolver el estado de las lecciones.
   async getProgresoCurso(cursoId: string, userId: string) {
     const inscripcion = await this.inscripcionRepo.findOne({ where: { estudianteId: userId, cursoId } });
     if (!inscripcion) throw new ApiException(403, 'NOT_ENROLLED', 'Not enrolled in this course');

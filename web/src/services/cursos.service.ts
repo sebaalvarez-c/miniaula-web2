@@ -1,5 +1,6 @@
 import api from './api.js';
 
+// Traduce las acciones de catálogo y cursos a endpoints HTTP.
 export const getCatalogo = (params: Record<string, unknown>) => api.get('/cursos', { params }).then((r) => r.data);
 export const getCursoDetalle = (id: string) => api.get(`/cursos/${id}`).then((r) => r.data);
 export const getMisCursos = () => api.get('/instructor/cursos').then((r) => r.data);

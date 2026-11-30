@@ -50,6 +50,7 @@ const COURSE_QUESTIONS: Record<string, { enunciado: string; opciones: string[]; 
 };
 
 @Injectable()
+// Carga datos de ejemplo únicamente cuando la base todavía no tiene usuarios.
 export class SeedService {
   constructor(
     @InjectRepository(User) private userRepo: Repository<User>,

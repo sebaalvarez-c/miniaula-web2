@@ -20,6 +20,7 @@ export function MyCursosPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
+  // Consulta las matrículas propias y el progreso calculado por el servidor.
   useEffect(() => {
     getMisInscripciones()
       .then(setInscripciones)

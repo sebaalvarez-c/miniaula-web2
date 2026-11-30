@@ -11,6 +11,7 @@ export function ProfilePage() {
   const [saved, setSaved] = useState(false);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<{ nombre: string; email: string }>({ defaultValues: { nombre: user?.nombre, email: user?.email } });
 
+  // Guarda el perfil y sincroniza el usuario actualizado en el contexto.
   const onSubmit = async (data: { nombre: string; email: string }) => {
     setApiError(''); setSaved(false);
     try {

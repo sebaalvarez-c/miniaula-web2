@@ -56,6 +56,7 @@ export class CuestionariosService {
   }
 
   // RN-02 and RN-03
+  // La nota se calcula en la API a partir de las respuestas guardadas.
   async submitIntento(leccionId: string, userId: string, respuestas: number[]) {
     const { leccion, inscripcion } = await this.leccionesService.verificarAccesoLeccion(leccionId, userId);
     if (leccion.tipo !== 'cuestionario') throw new ApiException(422, 'WRONG_TYPE', 'This lesson is not a quiz');

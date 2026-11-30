@@ -1,6 +1,7 @@
 import api from './api.js';
 import type { Leccion } from '../types';
 
+// Centraliza consultas y cambios de lecciones usados por las páginas.
 export const getLeccion = (id: string) => api.get(`/lecciones/${id}`).then((r) => r.data);
 export const getPreguntas = (leccionId: string) => api.get(`/lecciones/${leccionId}/preguntas`).then((r) => r.data);
 export const createLeccion = (cursoId: string, data: Record<string, unknown>) => api.post(`/instructor/cursos/${cursoId}/lecciones`, data).then((r) => r.data);

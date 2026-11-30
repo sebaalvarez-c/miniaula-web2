@@ -19,6 +19,7 @@ export class CursosService {
     @InjectRepository(Progreso) private progresoRepo: Repository<Progreso>,
   ) {}
 
+  // El catálogo solo expone cursos publicados y aplica búsqueda y paginación.
   async getCatalogo(q?: string, categoria?: string, page = 1, limit = 9) {
     const where: FindOptionsWhere<Curso> = { estado: 'publicado' };
     if (q) where.titulo = ILike(`%${q}%`);
@@ -36,6 +37,7 @@ export class CursosService {
     return { total, page, limit, data: safeData };
   }
 
+  // La ficha pública reúne los datos visibles y las lecciones ordenadas.
   async getCursoDetalle(id: string) {
     const curso = await this.cursoRepo.findOne({
       where: { id, estado: 'publicado' },
@@ -65,6 +67,7 @@ export class CursosService {
     }));
   }
 
+  // El instructor autenticado queda como propietario y el curso inicia en borrador.
   async createCurso(instructorId: string, dto: CreateCursoDto) {
     const curso = this.cursoRepo.create({ ...dto, instructorId, estado: 'borrador' });
     return this.cursoRepo.save(curso);
@@ -76,6 +79,7 @@ export class CursosService {
     return this.cursoRepo.save(curso);
   }
 
+  // La publicación comprueba que el curso tenga contenido.
   async updateEstado(id: string, instructorId: string, estado: string) {
     const curso = await this.ownedCurso(id, instructorId);
 
@@ -88,6 +92,7 @@ export class CursosService {
     return this.cursoRepo.save(curso);
   }
 
+  // Si hay matrículas, se conserva el historial y el curso debe archivarse.
   async deleteCurso(id: string, instructorId: string) {
     const curso = await this.ownedCurso(id, instructorId);
     const count = await this.inscripcionRepo.count({ where: { cursoId: id } });
@@ -95,6 +100,7 @@ export class CursosService {
     await this.cursoRepo.remove(curso);
   }
 
+  // Reúne matrículas y progresos para mostrar las métricas del instructor.
   async getResumen(id: string, instructorId: string) {
     const curso = await this.ownedCurso(id, instructorId);
     const inscripciones = await this.inscripcionRepo.find({ where: { cursoId: id } });
@@ -130,6 +136,7 @@ export class CursosService {
     };
   }
 
+  // Esta comprobación impide que un instructor edite cursos ajenos.
   async ownedCurso(id: string, instructorId: string) {
     const curso = await this.cursoRepo.findOne({ where: { id } });
     if (!curso) throw new ApiException(404, 'NOT_FOUND', 'Course not found');

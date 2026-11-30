@@ -34,6 +34,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'));
   const [loading, setLoading] = useState(false);
 
+  // Guarda token y usuario para que la sesión sobreviva al recargar la página.
   const saveSession = useCallback((data: { access_token?: string; token?: string; user: AuthUser }) => {
     const t = data.access_token ?? data.token ?? '';
     localStorage.setItem('token', t);

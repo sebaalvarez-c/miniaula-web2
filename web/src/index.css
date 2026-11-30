@@ -114,6 +114,17 @@
   }
 }
 
+/* Mantiene el formulario de acceso en claro aunque el resto del sitio use tema oscuro. */
+.auth-form-panel {
+  --bg-page: #e9e5dd;
+  --bg-card: #faf7f2;
+  --border: rgba(28, 24, 18, 0.10);
+  --text-primary: #1c1a16;
+  --text-muted: #6b6358;
+  --accent: #1c1a16;
+  --accent-fg: #f4f0e8;
+}
+
 @keyframes fadeIn  { from { opacity:0; transform: translateY(8px);  } to { opacity:1; transform: translateY(0); } }
 @keyframes slideUp { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
 @keyframes pulseSoft { 0%,100% { opacity:1; } 50% { opacity:0.6; } }

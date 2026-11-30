@@ -32,6 +32,7 @@ export function PanelPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
+  // Carga los cursos del instructor para preparar sus métricas y acciones.
     getMisCursos().then(setCursos).catch(() => {}).finally(() => setLoading(false));
   }, []);
 

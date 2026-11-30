@@ -101,6 +101,7 @@ export class LeccionesService {
     });
   }
 
+  // Registra la finalización en el progreso asociado a la matrícula.
   async completarLeccion(leccionId: string, userId: string) {
     const { leccion, inscripcion } = await this.verificarAccesoLeccion(leccionId, userId);
     if (leccion.tipo !== 'contenido') {
